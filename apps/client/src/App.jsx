@@ -11,7 +11,7 @@ function AppContent() {
   const location = useLocation()
 
   const isReportPage = location.pathname === '/'
-  const isIssuesPage = location.pathname === '/issues'
+  const isIssuesPage = location.pathname === '/issues'   // ✅ use plural only
 
   return (
     <div className={`min-h-screen transition-colors duration-300 ${
@@ -21,7 +21,13 @@ function AppContent() {
     }`}>
       {toast && (
         <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 animate-in slide-in-from-top-2 duration-300">
-          <div className={`px-6 py-3 rounded-xl shadow-lg backdrop-blur-sm border ${toast.type === 'error' ? 'bg-red-500/90 text-white border-red-400' : toast.type === 'info' ? 'bg-blue-500/90 text-white border-blue-400' : 'bg-emerald-500/90 text-white border-emerald-400'}`}>
+          <div className={`px-6 py-3 rounded-xl shadow-lg backdrop-blur-sm border ${
+            toast.type === 'error'
+              ? 'bg-red-500/90 text-white border-red-400'
+              : toast.type === 'info'
+                ? 'bg-blue-500/90 text-white border-blue-400'
+                : 'bg-emerald-500/90 text-white border-emerald-400'
+          }`}>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-white/80"></div>
               {toast.message}
@@ -40,7 +46,9 @@ function AppContent() {
             <div className="w-10 h-10 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-xl flex items-center justify-center">
               <span className="text-white font-bold text-lg">C</span>
             </div>
-            <h1 className="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Civic Report</h1>
+            <h1 className="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+              Civic Report
+            </h1>
           </Link>
           
           <nav className="flex items-center gap-6">
@@ -113,8 +121,24 @@ function AppContent() {
 
       <main>
         <Routes>
-          <Route path="/" element={<ReportPage apiBase={apiBase} userId={userId} stats={stats} setStats={setStats} setToast={setToast} />} />
-          <Route path="/issues" element={<IssuesPage apiBase={apiBase} userId={userId} setToast={setToast} />} />
+          {/* ✅ Keep "/" as homepage */}
+          <Route path="/" element={
+            <ReportPage 
+              apiBase={apiBase} 
+              userId={userId} 
+              stats={stats} 
+              setStats={setStats} 
+              setToast={setToast} 
+            />
+          } />
+          {/* ✅ Use plural /issues */}
+          <Route path="/issues" element={
+            <IssuesPage 
+              apiBase={apiBase} 
+              userId={userId} 
+              setToast={setToast} 
+            />
+          } />
         </Routes>
       </main>
     </div>
